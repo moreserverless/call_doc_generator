@@ -10,34 +10,34 @@ steps:
         curl -L github.com -o /tmp/jq
         chmod +x /tmp/jq
         
-        # Get the Cloud Build service account email
-        SERVICE_ACCOUNT="gsa2-docgen-5ydk-cloudbuild@docgen-5ydk.iam.gserviceaccount.com"
-        
-        # Try to get identity token with impersonation
-        TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
-        
-        
-        RESPONSE=$$(curl -s -X POST "https://CLOUD_RUN_APP.app.com/generate" \
-            -H "Authorization: Bearer $$TOKEN" \
-            -H "Content-Type: application/json" \
-            -d '{
-              "repo_url": "${_REPO_URL}",
-              "doc_types": [${_DOC_TYPES}],
-              "access_type": "${_ACCESS_TYPE}",
-              "branch": "${_BRANCH}",
-              "repo_name": "${_REPO_NAME}"
-            }')
-        
-        echo $$RESPONSE
-        
-        echo $$RESPONSE | /tmp/jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/response.md
-        
-        if [ ! -f /workspace/response.md ]; then
-          echo "Failed to create markdown file"
-          exit 1
-        fi
-        
-        echo "Markdown file created successfully"
+#        # Get the Cloud Build service account email
+#        SERVICE_ACCOUNT="gsa2-docgen-5ydk-cloudbuild@docgen-5ydk.iam.gserviceaccount.com"
+#
+#        # Try to get identity token with impersonation
+#        TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
+#
+#
+#        RESPONSE=$$(curl -s -X POST "https://CLOUD_RUN_APP.app.com/generate" \
+#            -H "Authorization: Bearer $$TOKEN" \
+#            -H "Content-Type: application/json" \
+#            -d '{
+#              "repo_url": "${_REPO_URL}",
+#              "doc_types": [${_DOC_TYPES}],
+#              "access_type": "${_ACCESS_TYPE}",
+#              "branch": "${_BRANCH}",
+#              "repo_name": "${_REPO_NAME}"
+#            }')
+#
+#        echo $$RESPONSE
+#
+#        echo $$RESPONSE | /tmp/jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/response.md
+#
+#        if [ ! -f /workspace/response.md ]; then
+#          echo "Failed to create markdown file"
+#          exit 1
+#        fi
+#
+#        echo "Markdown file created successfully"
 
   # Clone the Azure DevOps Wiki repository
   - name: 'gcr.io/cloud-builders/git'
