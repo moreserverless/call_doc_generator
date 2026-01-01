@@ -11,7 +11,7 @@ variables:
   ACCESS_TYPE: 'private'
   BRANCH: 'develop'
   REPO_NAME: 'doc-generator-service'
-  group: docgen-wiki-pat
+  group: 'docgen-wiki-pat'
 
 stages:
   - stage: TriggerCloudBuild
