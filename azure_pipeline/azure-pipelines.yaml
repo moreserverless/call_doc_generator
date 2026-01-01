@@ -39,6 +39,6 @@ stages:
               echo "PAT is set"
               
               gcloud builds submit --config=cloudbuild.yaml \
-                --no-source
+                --no-source \
                 --substitutions=_AZURE_DEVOPS_PAT="$(System.AccessToken)"
             displayName: 'Generate Documentation'
