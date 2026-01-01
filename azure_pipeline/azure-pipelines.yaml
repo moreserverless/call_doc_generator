@@ -11,6 +11,7 @@ variables:
   ACCESS_TYPE: 'private'
   BRANCH: 'develop'
   REPO_NAME: 'doc-generator-service'
+  group: docgen-wiki-pat
 
 stages:
   - stage: TriggerCloudBuild
@@ -32,13 +33,13 @@ stages:
 
           - script: |
               # Debug: Verify PAT is set (without printing it)
-              if [ -z "$(System.AccessToken)" ]; then
-                echo "ERROR: System.AccessToken is empty"
+              if [ -z "$(AZURE_ADO_PAT)" ]; then
+                echo "ERROR: AZURE_ADO_PAT is empty"
                 exit 1
               fi
               echo "PAT is set"
               
               gcloud builds submit --config=cloudbuild.yaml \
                 --no-source \
-                --substitutions=_AZURE_DEVOPS_PAT="$(System.AccessToken)"
+                --substitutions=_AZURE_DEVOPS_PAT="$(AZURE_ADO_PAT)"
             displayName: 'Generate Documentation'
