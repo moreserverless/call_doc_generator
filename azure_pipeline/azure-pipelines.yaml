@@ -4,14 +4,14 @@ pool:
   name: 'Default'
 
 variables:
-  - PROJECT_ID: 'docgen-5ydk'
-  - SECURE_FILENAME: 'docgen-5ydk-ado-tf.json'
-  - REPO_URL: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
-  - DOC_TYPES: '"readme"'
-  - ACCESS_TYPE: 'private'
-  - BRANCH: 'develop'
-  - REPO_NAME: 'doc-generator-service'
-  - group: 'docgen-wiki-pat'
+  PROJECT_ID: 'docgen-5ydk'
+  SECURE_FILENAME: 'docgen-5ydk-ado-tf.json'
+  REPO_URL: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
+  DOC_TYPES: '"readme"'
+  ACCESS_TYPE: 'private'
+  BRANCH: 'develop'
+  REPO_NAME: 'doc-generator-service'
+  group: 'docgen-wiki-pat'
 
 stages:
   - stage: TriggerCloudBuild
