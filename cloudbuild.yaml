@@ -15,7 +15,7 @@ steps:
         # Try to get identity token with impersonation
         TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
 
-        echo $REPO_URL
+        echo "${_REPO_URL}"
 
         RESPONSE=$$(curl -s -X POST "https://docgen-app-5pyrn4h2ga-uc.a.run.app/generate" \
             -H "Authorization: Bearer $$TOKEN" \
