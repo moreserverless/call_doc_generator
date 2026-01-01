@@ -36,7 +36,7 @@ stages:
                 echo "ERROR: System.AccessToken is empty"
                 exit 1
               fi
-              echo "PAT is set (length: ${#System.AccessToken})"
+              echo "PAT is set (length: ${System.AccessToken})"
               
               gcloud builds submit --config=cloudbuild.yaml \
                 --no-source \
