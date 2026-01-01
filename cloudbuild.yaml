@@ -28,7 +28,9 @@ steps:
               "repo_name": "${_REPO_NAME}"
             }')
         
-        echo "$$RESPONSE" | /tmp/jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/response.md
+        echo $$RESPONSE
+        
+        echo $$RESPONSE | /tmp/jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/response.md
         
         if [ ! -f /workspace/response.md ]; then
           echo "Failed to create markdown file"
