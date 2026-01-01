@@ -1,5 +1,6 @@
 steps:
   # Call the Cloud Run service to generate documentation
+  # TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
   - name: 'gcr.io/cloud-builders/gcloud'
     id: 'call-generate-api'
     entrypoint: 'bash'
@@ -13,7 +14,7 @@ steps:
         SERVICE_ACCOUNT="gsa2-docgen-5ydk-cloudbuild@docgen-5ydk.iam.gserviceaccount.com"
 
         # Try to get identity token with impersonation
-        TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
+        TOKEN=$$(gcloud auth print-identity-token 2>/dev/null || echo "")
 
         echo "Access Type: ${_ACCESS_TYPE}"
         echo "REPO URL: ${_REPO_URL}"
