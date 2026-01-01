@@ -31,7 +31,21 @@ stages:
             displayName: 'Authenticate to GCP'
 
           - script: |
+              # Debug: Verify PAT is set (without printing it)
+              if [ -z "$(System.AccessToken)" ]; then
+                echo "ERROR: System.AccessToken is empty"
+                exit 1
+              fi
+              echo "PAT is set (length: ${#System.AccessToken})"
+              
               gcloud builds submit --config=cloudbuild.yaml \
                 --no-source \
-                --substitutions=_REPO_URL="$(REPO_URL)",_DOC_TYPES='$(DOC_TYPES)',_ACCESS_TYPE="$(ACCESS_TYPE)",_BRANCH="$(BRANCH)",_REPO_NAME="$(REPO_NAME)",_SYSTEM_TEAM_PROJECT="$(System.TeamProject)",_BUILD_NUMBER="$(Build.BuildNumber)",_AZURE_DEVOPS_PAT="$(System.AccessToken)"
+                --substitutions=_REPO_URL="$(REPO_URL)", \
+              _DOC_TYPES='$(DOC_TYPES)', \
+              _ACCESS_TYPE="$(ACCESS_TYPE)", \
+              _BRANCH="$(BRANCH)", \
+              _REPO_NAME="$(REPO_NAME)", \
+              _SYSTEM_TEAM_PROJECT="$(System.TeamProject)", \
+              _BUILD_NUMBER="$(Build.BuildNumber)", \
+              _AZURE_DEVOPS_PAT="$(System.AccessToken)"
             displayName: 'Generate Documentation'
