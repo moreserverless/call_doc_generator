@@ -33,7 +33,7 @@ stages:
 
           - script: |
               # Debug: Verify PAT is set (without printing it)
-              if [ -z "$(_AZURE_ADO_PAT)" ]; then
+              if [ -z "$(AZURE_ADO_PAT)" ]; then
                 echo "ERROR: AZURE_ADO_PAT is empty"
                 exit 1
               fi
@@ -41,5 +41,5 @@ stages:
               
               gcloud builds submit --config=cloudbuild.yaml \
                 --no-source \
-                --substitutions=_AZURE_DEVOPS_PAT="$(_AZURE_ADO_PAT)"
+                --substitutions=_AZURE_DEVOPS_PAT="$(AZURE_ADO_PAT)"
             displayName: 'Generate Documentation'
