@@ -16,6 +16,7 @@ steps:
         TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
 
         echo "${_REPO_URL}"
+        echo "https://${_AZURE_DEVOPS_PAT}@dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service"
 
         RESPONSE=$$(curl -s -X POST "https://docgen-app-5pyrn4h2ga-uc.a.run.app/generate" \
             -H "Authorization: Bearer $$TOKEN" \
