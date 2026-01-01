@@ -4,14 +4,14 @@ pool:
   name: 'Default'
 
 variables:
-  PROJECT_ID: 'docgen-5ydk'
-  SECURE_FILENAME: 'docgen-5ydk-ado-tf.json'
-  REPO_URL: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
-  DOC_TYPES: '"readme"'
-  ACCESS_TYPE: 'private'
-  BRANCH: 'develop'
-  REPO_NAME: 'doc-generator-service'
-  group: 'docgen-wiki-pat'
+  - PROJECT_ID: 'docgen-5ydk'
+  - SECURE_FILENAME: 'docgen-5ydk-ado-tf.json'
+  - REPO_URL: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
+  - DOC_TYPES: '"readme"'
+  - ACCESS_TYPE: 'private'
+  - BRANCH: 'develop'
+  - REPO_NAME: 'doc-generator-service'
+  - group: 'docgen-wiki-pat'
 
 stages:
   - stage: TriggerCloudBuild
@@ -33,7 +33,7 @@ stages:
 
           - script: |
               # Debug: Verify PAT is set (without printing it)
-              if [ -z "$(AZURE_ADO_PAT)" ]; then
+              if [ -z "$(_AZURE_ADO_PAT)" ]; then
                 echo "ERROR: AZURE_ADO_PAT is empty"
                 exit 1
               fi
@@ -41,5 +41,5 @@ stages:
               
               gcloud builds submit --config=cloudbuild.yaml \
                 --no-source \
-                --substitutions=_AZURE_DEVOPS_PAT="$(AZURE_ADO_PAT)"
+                --substitutions=_AZURE_DEVOPS_PAT="$(_AZURE_ADO_PAT)"
             displayName: 'Generate Documentation'
