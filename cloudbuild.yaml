@@ -85,7 +85,7 @@ steps:
         git push origin wikiMaster
 
 substitutions:
-  _REPO_URL: 'https://github.com/your-org/your-repo'
+  _REPO_URL: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
   _DOC_TYPES: '"readme"'
   _ACCESS_TYPE: 'private'
   _BRANCH: 'develop'

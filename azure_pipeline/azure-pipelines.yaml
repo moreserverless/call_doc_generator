@@ -39,13 +39,5 @@ stages:
               echo "PAT is set"
               
               gcloud builds submit --config=cloudbuild.yaml \
-                --no-source \
-                --substitutions=_REPO_URL="$(REPO_URL)", \
-              _DOC_TYPES='$(DOC_TYPES)', \
-              _ACCESS_TYPE="$(ACCESS_TYPE)", \
-              _BRANCH="$(BRANCH)", \
-              _REPO_NAME="$(REPO_NAME)", \
-              _SYSTEM_TEAM_PROJECT="$(System.TeamProject)", \
-              _BUILD_NUMBER="$(Build.BuildNumber)", \
-              _AZURE_DEVOPS_PAT="$(System.AccessToken)"
+                --no-source
             displayName: 'Generate Documentation'
