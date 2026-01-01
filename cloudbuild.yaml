@@ -33,7 +33,25 @@ steps:
     args:
       - '-c'
       - |
+        set -e
+        
+        echo "Cloning Wiki..."
+        
+        # Configure git to store credentials
+        git config --global credential.helper store
+        
+        # Debug: Check if PAT is set (without revealing it)
+        if [ -z "${_AZURE_DEVOPS_PAT}" ]; then
+          echo "ERROR: Azure DevOps PAT is not set"
+          exit 1
+        fi
+        
+        echo "Cloning wiki repository..."
+        
+        # Clone with PAT in URL format
         git clone https://${_AZURE_DEVOPS_PAT}@dev.azure.com/${_AZURE_DEVOPS_ORG}/${_SYSTEM_TEAM_PROJECT}/_git/${_SYSTEM_TEAM_PROJECT}.wiki /workspace/wiki
+        
+        echo "Wiki cloned successfully"
 
   # Update wiki page and push changes
   - name: 'gcr.io/cloud-builders/git'
