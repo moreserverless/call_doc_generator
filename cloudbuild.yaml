@@ -7,8 +7,7 @@ steps:
       - '-c'
       - |
         echo "Install jq ..."
-        curl -L github.com -o /tmp/jq
-        chmod +x /tmp/jq
+        apt-get update && apt-get install -y jq
         
         # Get the Cloud Build service account email
         SERVICE_ACCOUNT="gsa2-docgen-5ydk-cloudbuild@docgen-5ydk.iam.gserviceaccount.com"
