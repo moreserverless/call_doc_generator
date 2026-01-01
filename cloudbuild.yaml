@@ -6,16 +6,26 @@ steps:
     args:
       - '-c'
       - |
-        RESPONSE=$(curl -s -X POST "https://CLOUD_RUN_APP.app.com/generate" \
-          -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
-          -H "Content-Type: application/json" \
-          -d '{
-            "repo_url": "${_REPO_URL}",
-            "doc_types": [${_DOC_TYPES}],
-            "access_type": "${_ACCESS_TYPE}",
-            "branch": "${_BRANCH}",
-            "repo_name": "${_REPO_NAME}"
-          }')
+        echo "Install jq ..."
+        apt-get update && apt-get install -y jq
+        
+        # Get the Cloud Build service account email
+        SERVICE_ACCOUNT="${PROJECT_NUMBER}@cloudbuild.gserviceaccount.com"
+        
+        # Try to get identity token with impersonation
+        TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
+        
+        
+        RESPONSE=$$(curl -s -X POST "https://CLOUD_RUN_APP.app.com/generate" \
+            -H "Authorization: Bearer $$TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "repo_url": "${_REPO_URL}",
+              "doc_types": [${_DOC_TYPES}],
+              "access_type": "${_ACCESS_TYPE}",
+              "branch": "${_BRANCH}",
+              "repo_name": "${_REPO_NAME}"
+            }')
         
         echo "$$RESPONSE" | jq -r '.md' | sed -i 's/\\n/\n/g' > /workspace/response.md
         
