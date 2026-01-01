@@ -1,0 +1,31 @@
+trigger: none
+
+pool:
+  name: 'Default'
+
+variables:
+  PROJECT_ID: 'docgen-5ydk'
+  SECURE_FILENAME: 'docgen-5ydk-ado-tf.json'
+  REPO_URL: 'https://dev.azure.com/your-org/your-project/_git/your-repo'
+  DOC_TYPES: '"readme"'
+  ACCESS_TYPE: 'private'
+  BRANCH: 'develop'
+  REPO_NAME: 'your-repo-name'
+
+stages:
+  - stage: TriggerCloudBuild
+    displayName: 'Trigger Cloud Build'
+    jobs:
+      - job: CloudBuild
+        displayName: 'Authenticate and Submit to Cloud Build'
+        steps:
+          - task: DownloadSecureFile@1
+            name: gcpServiceAccountKey
+            displayName: 'Download GCP Service Account Key'
+            inputs:
+              secureFile: $(SECURE_FILENAME)
+
+          - script: |
+              gcloud auth activate-service-account --key-file=$(gcpServiceAccountKey.secureFilePath)
+              gcloud config set project $(PROJECT_ID)
+            displayName: 'Authenticate to GCP'

@@ -1,0 +1,69 @@
+steps:
+  # Call the Cloud Run service to generate documentation
+  - name: 'gcr.io/cloud-builders/gcloud'
+    id: 'call-generate-api'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        RESPONSE=$(curl -s -X POST "https://CLOUD_RUN_APP.app.com/generate" \
+          -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
+          -H "Content-Type: application/json" \
+          -d '{
+            "repo_url": "${_REPO_URL}",
+            "doc_types": [${_DOC_TYPES}],
+            "access_type": "${_ACCESS_TYPE}",
+            "branch": "${_BRANCH}",
+            "repo_name": "${_REPO_NAME}"
+          }')
+        
+        echo "$RESPONSE" | jq -r '.md' | sed -i 's/\\n/\n/g' > /workspace/response.md
+        
+        if [ ! -f /workspace/response.md ]; then
+          echo "Failed to create markdown file"
+          exit 1
+        fi
+        
+        echo "Markdown file created successfully"
+
+  # Clone the Azure DevOps Wiki repository
+  - name: 'gcr.io/cloud-builders/git'
+    id: 'clone-wiki'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        git clone https://${_AZURE_DEVOPS_PAT}@dev.azure.com/${_AZURE_DEVOPS_ORG}/${_SYSTEM_TEAM_PROJECT}/_git/${_SYSTEM_TEAM_PROJECT}.wiki /workspace/wiki
+
+  # Update wiki page and push changes
+  - name: 'gcr.io/cloud-builders/git'
+    id: 'update-wiki'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        cd /workspace/wiki
+        
+        cp /workspace/response.md "${_WIKI_PAGE_PATH}.md"
+        
+        git config user.email "cloudbuild@gcp.com"
+        git config user.name "Cloud Build"
+        
+        git add "${_WIKI_PAGE_PATH}.md"
+        git commit -m "Update wiki page from Cloud Run service - Build ${_BUILD_NUMBER}"
+        git push origin wikiMaster
+
+substitutions:
+  _REPO_URL: 'https://github.com/your-org/your-repo'
+  _DOC_TYPES: '"readme"'
+  _ACCESS_TYPE: 'private'
+  _BRANCH: 'develop'
+  _REPO_NAME: ''
+  _SYSTEM_TEAM_PROJECT: 'cloudprojects'
+  _BUILD_NUMBER: '0'
+  _WIKI_PAGE_PATH: 'cloudprojects'
+  _AZURE_DEVOPS_ORG: 'curtlewis'
+  _AZURE_DEVOPS_PAT: ''  # Will be passed from Azure Pipeline
+
+options:
+  logging: CLOUD_LOGGING_ONLY
