@@ -6,11 +6,11 @@ pool:
 variables:
   PROJECT_ID: 'docgen-5ydk'
   SECURE_FILENAME: 'docgen-5ydk-ado-tf.json'
-  REPO_URL: 'https://dev.azure.com/your-org/your-project/_git/your-repo'
+  REPO_URL: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
   DOC_TYPES: '"readme"'
   ACCESS_TYPE: 'private'
   BRANCH: 'develop'
-  REPO_NAME: 'your-repo-name'
+  REPO_NAME: 'doc-generator-service'
 
 stages:
   - stage: TriggerCloudBuild
