@@ -85,9 +85,9 @@ steps:
         git push origin wikiMaster
 
 substitutions:
-  _REPO_URL: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
+  _REPO_URL: 'https://github.com/winterbe/spring-react-example'
   _DOC_TYPES: '"readme"'
-  _ACCESS_TYPE: 'private'
+  _ACCESS_TYPE: 'public'
   _BRANCH: 'develop'
   _REPO_NAME: ''
   _SYSTEM_TEAM_PROJECT: 'cloudprojects'
