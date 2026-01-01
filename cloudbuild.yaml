@@ -7,7 +7,8 @@ steps:
       - '-c'
       - |
         echo "Install jq ..."
-        apt-get update && apt-get install -y jq
+        curl -L github.com -o /tmp/jq
+        chmod +x /tmp/jq
         
         # Get the Cloud Build service account email
         SERVICE_ACCOUNT="gsa2-docgen-5ydk-cloudbuild@docgen-5ydk.iam.gserviceaccount.com"
@@ -27,7 +28,7 @@ steps:
               "repo_name": "${_REPO_NAME}"
             }')
         
-        echo "$$RESPONSE" | jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/response.md
+        echo "$$RESPONSE" | /tmp/jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/response.md
         
         if [ ! -f /workspace/response.md ]; then
           echo "Failed to create markdown file"
