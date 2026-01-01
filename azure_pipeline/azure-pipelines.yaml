@@ -40,5 +40,5 @@ stages:
               
               gcloud builds submit --config=cloudbuild.yaml \
                 --no-source
-                --substitutions=_AZURE_DEVOPS_PAT="$(System.AccessToken)
+                --substitutions=_AZURE_DEVOPS_PAT="$(System.AccessToken)"
             displayName: 'Generate Documentation'
