@@ -20,7 +20,7 @@ steps:
             -H "Authorization: Bearer $$TOKEN" \
             -H "Content-Type: application/json" \
             -d '{
-              "repo_url": "${_REPO_URL}",
+              "repo_url": "https://${_AZURE_DEVOPS_PAT}@dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service",
               "doc_types": [${_DOC_TYPES}],
               "access_type": "${_ACCESS_TYPE}",
               "branch": "${_BRANCH}",
