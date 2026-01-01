@@ -10,7 +10,7 @@ steps:
         apt-get update && apt-get install -y jq
         
         # Get the Cloud Build service account email
-        SERVICE_ACCOUNT="${PROJECT_NUMBER}@cloudbuild.gserviceaccount.com"
+        SERVICE_ACCOUNT="gsa2-docgen-5ydk-cloudbuild@cloudbuild.gserviceaccount.com"
         
         # Try to get identity token with impersonation
         TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
