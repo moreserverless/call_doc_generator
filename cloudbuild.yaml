@@ -84,9 +84,8 @@ steps:
       - |
         cd /workspace/wiki
         
-        DIR_PATH=$(dirname "${_WIKI_PAGE_PATH}")
-        echo "DIR_PATH = ${DIR_PATH}"
-        mkdir -p "${DIR_PATH}"
+        echo "DIR_PATH = ${_DIR_PATH}"
+        mkdir -p "${_DIR_PATH}"
         
         cp /workspace/response.md "${_WIKI_PAGE_PATH}.md"
         
@@ -108,6 +107,7 @@ substitutions:
   _SYSTEM_TEAM_PROJECT: 'cloudprojects'
   _BUILD_NUMBER: ''
   _WIKI_PAGE_PATH: 'docgen/Readme'
+  _DIR_PATH: 'docgen'
   _AZURE_DEVOPS_ORG: 'curtlewis'
   _AZURE_DEVOPS_PAT: ''  # Will be passed from Azure Pipeline
 #  _SA_EMAIL: ''
