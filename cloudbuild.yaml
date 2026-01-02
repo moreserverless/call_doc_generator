@@ -97,7 +97,7 @@ substitutions:
   _REPO_URL: 'https://github.com/winterbe/spring-react-example'
   _DOC_TYPES: '"readme"'
   _ACCESS_TYPE: 'public'
-  _BRANCH: 'develop'
+  _BRANCH: ''
   _REPO_NAME: ''
   _SYSTEM_TEAM_PROJECT: 'cloudprojects'
   _BUILD_NUMBER: '0'
