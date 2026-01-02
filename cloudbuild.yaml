@@ -84,9 +84,9 @@ steps:
       - |
         cd /workspace/wiki
         
-        DIR_PATH=${_WIKI_PAGE_PATH%/*}
+        DIR_PATH=$(dirname "${_WIKI_PAGE_PATH}")
         echo "DIR_PATH = ${DIR_PATH}"
-        mkdir -p $DIR_PATH
+        mkdir -p "${DIR_PATH}"
         
         cp /workspace/response.md "${_WIKI_PAGE_PATH}.md"
         
