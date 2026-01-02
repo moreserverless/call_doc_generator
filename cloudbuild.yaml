@@ -11,7 +11,7 @@ steps:
         apt-get update && apt-get install -y jq
         
         # Get the Cloud Build service account email
-        SERVICE_ACCOUNT="docgen-sa@docgen-5ydk.iam.gserviceaccount.com"
+        SERVICE_ACCOUNT="ado-terraform@docgen-5ydk.iam.gserviceaccount.com"
 
         # Try to get identity token with impersonation
         TOKEN=$$(gcloud auth print-identity-token \
