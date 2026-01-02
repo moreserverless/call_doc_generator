@@ -101,7 +101,7 @@ substitutions:
   _WIKI_PAGE_PATH: 'cloudprojects'
   _AZURE_DEVOPS_ORG: 'curtlewis'
   _AZURE_DEVOPS_PAT: ''  # Will be passed from Azure Pipeline
-  _SA_EMAIL: ''
+#  _SA_EMAIL: ''
 
 options:
   logging: CLOUD_LOGGING_ONLY
