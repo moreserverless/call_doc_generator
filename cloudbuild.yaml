@@ -14,7 +14,7 @@ steps:
         SERVICE_ACCOUNT="docgen-sa@docgen-5ydk.iam.gserviceaccount.com"
 
         # Try to get identity token with impersonation
-        TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
+        TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=${_SA_EMAIL} 2>/dev/null || echo "")
 
         echo "Access Type: ${_ACCESS_TYPE}"
         echo "REPO URL: ${_REPO_URL}"
@@ -96,6 +96,7 @@ substitutions:
   _WIKI_PAGE_PATH: 'cloudprojects'
   _AZURE_DEVOPS_ORG: 'curtlewis'
   _AZURE_DEVOPS_PAT: ''  # Will be passed from Azure Pipeline
+  _SA_EMAIL: ''
 
 options:
   logging: CLOUD_LOGGING_ONLY

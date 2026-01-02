@@ -27,6 +27,7 @@ stages:
               secureFile: $(SECURE_FILENAME)
 
           - script: |
+              SA_EMAIL=$(jq -r '.client_email' "$(gcpServiceAccount.secureFilePath)")
               gcloud auth activate-service-account --key-file=$(gcpServiceAccountKey.secureFilePath)
               gcloud config set project $(PROJECT_ID)
             displayName: 'Authenticate to GCP'
@@ -42,4 +43,5 @@ stages:
               gcloud builds submit --config=cloudbuild.yaml \
                 --no-source \
                 --substitutions=_AZURE_DEVOPS_PAT="$(AZURE_ADO_PAT)"
+                _SA_EMAI="$(SA_EMAIL)"
             displayName: 'Generate Documentation'
