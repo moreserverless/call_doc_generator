@@ -14,7 +14,7 @@ steps:
         SERVICE_ACCOUNT="docgen-sa@docgen-5ydk.iam.gserviceaccount.com"
 
         # Try to get identity token with impersonation
-        TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=$$SERVICE_ACCOUNT 2>/dev/null || echo "")
+        TOKEN=$$(gcloud auth print-identity-token --audiences=https://docgen-app-5pyrn4h2ga-uc.a.run.app)
 
         if [ -z "$$TOKEN" ] || [[ "$$TOKEN" == *"ERROR"* ]]; then
           echo "Failed to get identity token: $$TOKEN"
