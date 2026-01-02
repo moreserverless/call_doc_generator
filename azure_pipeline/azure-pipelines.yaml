@@ -41,6 +41,6 @@ stages:
               
               gcloud builds submit --config=cloudbuild.yaml \
                 --no-source \
-                --substitutions=_AZURE_DEVOPS_PAT="$(AZURE_ADO_PAT)"
+                --substitutions=_AZURE_DEVOPS_PAT="$(AZURE_ADO_PAT)",
                 _SA_EMAIL="$(SA_EMAIL)"
             displayName: 'Generate Documentation'
