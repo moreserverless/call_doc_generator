@@ -16,6 +16,11 @@ steps:
         # Try to get identity token with impersonation
         TOKEN=$$(gcloud auth print-identity-token --impersonate-service-account=${_SA_EMAIL} 2>/dev/null || echo "")
 
+        if [ -z "$$TOKEN" ] || [[ "$$TOKEN" == *"ERROR"* ]]; then
+          echo "Failed to get identity token: $$TOKEN"
+          exit 1
+        fi
+
         echo "Access Type: ${_ACCESS_TYPE}"
         echo "REPO URL: ${_REPO_URL}"
 
