@@ -85,12 +85,15 @@ steps:
         cd /workspace/wiki
         
         DIR_PATH=${_WIKI_PAGE_PATH%/*}
+        echo "DIR_PATH = $${DIR_PATH}"
         mkdir -p $$DIR_PATH
         
         cp /workspace/response.md "${_WIKI_PAGE_PATH}.md"
         
         git config user.email "cloudbuild@gcp.com"
         git config user.name "Cloud Build"
+        
+        echo $(git status)
         
         git add "${_WIKI_PAGE_PATH}.md"
         git commit -m "Update wiki page from Cloud Run service - Build ${_BUILD_NUMBER}"
@@ -103,7 +106,7 @@ substitutions:
   _BRANCH: 'develop'
   _REPO_NAME: 'Doc Generator'
   _SYSTEM_TEAM_PROJECT: 'cloudprojects'
-  _BUILD_NUMBER: '0'
+  _BUILD_NUMBER: ''
   _WIKI_PAGE_PATH: 'docgen/Readme'
   _AZURE_DEVOPS_ORG: 'curtlewis'
   _AZURE_DEVOPS_PAT: ''  # Will be passed from Azure Pipeline
