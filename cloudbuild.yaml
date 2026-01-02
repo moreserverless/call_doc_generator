@@ -84,6 +84,9 @@ steps:
       - |
         cd /workspace/wiki
         
+        DIR_PATH=${_WIKI_PAGE_PATH%/*}
+        mkdir -p $$DIR_PATH
+        
         cp /workspace/response.md "${_WIKI_PAGE_PATH}.md"
         
         git config user.email "cloudbuild@gcp.com"
