@@ -38,18 +38,18 @@ steps:
               "repo_name": "${_REPO_NAME}"
             }')
 
-        echo $$RESPONSE
-        echo $$RESPONSE | jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/readme.md
-        echo $$RESPONSE | jq -r '.docs.architecture' | sed 's/\\n/\n/g' > /workspace/architecture.md
-
-        if [ ! -f /workspace/readme.md ]; then
-          echo "Failed to create readme markdown file"
-          exit 1
+        if echo $$RESPONSE | jq -e '.docs.readme' > /dev/null 2>&1; then
+          echo $$RESPONSE | jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/readme.md
+          echo "readme.md created"
+        else
+          echo "Field .docs.readme not found in response"
         fi
-        
-        if [ ! -f /workspace/architecture.md ]; then
-          echo "Failed to create architecture markdown file"
-          exit 1
+          
+        if echo $$RESPONSE | jq -e '.docs.architecture' > /dev/null 2>&1; then
+          echo $$RESPONSE | jq -r '.docs.architecture' | sed 's/\\n/\n/g' > /workspace/architecture.md
+          echo "architecture.md created."
+        else
+          echo "Field .docs.architecture not found in response"
         fi
 
         echo "Markdown file created successfully"
