@@ -99,7 +99,7 @@ steps:
         echo $(git status)
         
         if [ -f /workspace/readme.md ]; then
-          cp /workspace/readme.md "${_DIR_PATH}/ReadMe"
+          cp /workspace/readme.md "${_DIR_PATH}/ReadMe.md"
           git add "${_DIR_PATH}/ReadMe.md"
           echo "Copied readme.md to ${_DIR_PATH}/ReadMe"
         else
@@ -107,7 +107,7 @@ steps:
         fi
         
         if [ -f /workspace/architecture.md ]; then
-          cp /workspace/architecture.md "${_DIR_PATH}/Architecture"
+          cp /workspace/architecture.md "${_DIR_PATH}/Architecture.md"
           git add "${_DIR_PATH}/Architecture.md"
         else
           echo "Architecture file wasn't found in /workspace/architecture.md"
@@ -115,6 +115,7 @@ steps:
         
         
         git commit -m "Update wiki page from Cloud Run service - Build ${_BUILD_NUMBER}"
+        echo "Update wiki page from Cloud Run service - Build ${_BUILD_NUMBER}"
         git push origin wikiMaster
 
 substitutions:
