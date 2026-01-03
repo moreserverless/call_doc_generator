@@ -101,11 +101,16 @@ steps:
         if [ -f /workspace/readme.md ]; then
           cp /workspace/readme.md "${_DIR_PATH}/ReadMe"
           git add "${_DIR_PATH}/ReadMe.md"
+          echo "Copied readme.md to ${_DIR_PATH}/ReadMe"
+        else
+          echo "Readme file wasn't found in /workspace/readme.md"
         fi
         
         if [ -f /workspace/architecture.md ]; then
           cp /workspace/architecture.md "${_DIR_PATH}/Architecture"
           git add "${_DIR_PATH}/Architecture.md"
+        else
+          echo "Architecture file wasn't found in /workspace/architecture.md"
         fi
         
         
