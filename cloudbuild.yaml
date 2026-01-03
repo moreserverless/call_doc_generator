@@ -39,10 +39,16 @@ steps:
             }')
 
         echo $$RESPONSE
-        echo $$RESPONSE | jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/response.md
+        echo $$RESPONSE | jq -r '.docs.readme' | sed 's/\\n/\n/g' > /workspace/readme.md
+        echo $$RESPONSE | jq -r '.docs.architecture' | sed 's/\\n/\n/g' > /workspace/architecture.md
 
-        if [ ! -f /workspace/response.md ]; then
-          echo "Failed to create markdown file"
+        if [ ! -f /workspace/readme.md ]; then
+          echo "Failed to create readme markdown file"
+          exit 1
+        fi
+        
+        if [ ! -f /workspace/architecture.md ]; then
+          echo "Failed to create architecture markdown file"
           exit 1
         fi
 
@@ -87,14 +93,22 @@ steps:
         echo "DIR_PATH = ${_DIR_PATH}"
         mkdir -p "${_DIR_PATH}"
         
-        cp /workspace/response.md "${_WIKI_PAGE_PATH}.md"
-        
         git config user.email "cloudbuild@gcp.com"
         git config user.name "Cloud Build"
         
         echo $(git status)
         
-        git add "${_WIKI_PAGE_PATH}.md"
+        if [ -f /workspace/readme.md ]; then
+          cp /workspace/readme.md "${_DIR_PATH}/ReadMe"
+          git add "${_DIR_PATH}/ReadMe.md"
+        fi
+        
+        if [ -f /workspace/architecture.md ]; then
+          cp /workspace/architecture.md "${_DIR_PATH}/Architecture"
+          git add "${_DIR_PATH}/Architecture.md"
+        fi
+        
+        
         git commit -m "Update wiki page from Cloud Run service - Build ${_BUILD_NUMBER}"
         git push origin wikiMaster
 
