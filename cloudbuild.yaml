@@ -120,7 +120,7 @@ substitutions:
   _REPO_NAME: 'Doc Generator'
   _SYSTEM_TEAM_PROJECT: 'cloudprojects'
   _BUILD_NUMBER: ''
-  _WIKI_PAGE_PATH: 'docgen/Architect'
+#  _WIKI_PAGE_PATH: 'docgen/Architect'
   _DIR_PATH: 'docgen'
   _AZURE_DEVOPS_ORG: 'curtlewis'
   _AZURE_DEVOPS_PAT: ''  # Will be passed from Azure Pipeline
