@@ -120,7 +120,7 @@ steps:
 
 substitutions:
   _REPO_URL: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
-  _DOC_TYPES: '"readme","architecture"'
+  _DOC_TYPES: '"readme"'
   _ACCESS_TYPE: 'private'
   _BRANCH: 'develop'
   _REPO_NAME: 'Doc Generator'
