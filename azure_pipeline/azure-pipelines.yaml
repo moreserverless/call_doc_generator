@@ -1,21 +1,36 @@
-trigger: none
+trigger:
+  branches:
+    include:
+      - main
 
 pool:
   name: 'Default'
 
 variables:
-  PROJECT_ID: 'docgen-5ydk'
-  SECURE_FILENAME: 'docgen-5ydk-ado-tf.json'
-  REPO_URL: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
-  DOC_TYPES: '"readme"'
-  ACCESS_TYPE: 'private'
-  BRANCH: 'develop'
-  REPO_NAME: 'doc-generator-service'
-  group: 'docgen-wiki-pat'
+  # 1. List your variable groups first
+  - group: 'docgen-wiki-pat'  # Provides $(AZURE_ADO_PAT)
+  - group: 'ado-to-github'    # Provides $(GITHUB_PAT)
+
+  - name: PROJECT_ID
+    value: 'docgen-5ydk'
+  - name: SECURE_FILENAME
+    value: 'docgen-5ydk-ado-tf.json'
+  - name: REPO_URL
+    value: 'https://dev.azure.com/curtlewis/cloudprojects/_git/doc-generator-service'
+  - name: DOC_TYPES
+    value: '"readme"'
+  - name: ACCESS_TYPE
+    value: 'private'
+  - name: BRANCH
+    value: 'develop'
+  - name: REPO_NAME
+    value: 'doc-generator-service'
 
 stages:
   - stage: TriggerCloudBuild
     displayName: 'Trigger Cloud Build'
+    # CONDITION: Only run if you manually click "Run Pipeline" on develop
+    condition: and(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.SourceBranchName'], 'develop'))
     jobs:
       - job: CloudBuild
         displayName: 'Authenticate and Submit to Cloud Build'
@@ -44,3 +59,29 @@ stages:
                 --substitutions=_AZURE_DEVOPS_PAT="$(AZURE_ADO_PAT)",
                 _BUILD_NUMBER=$(Build.BuildNumber)
             displayName: 'Generate Documentation'
+
+  - stage: SyncToGitHub
+    displayName: 'Sync to GitHub'
+    dependsOn: [ ]
+    condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
+    jobs:
+      - job: GitSync
+        steps:
+          - checkout: self
+            persistCredentials: true
+            fetchDepth: 0
+
+          - script: |
+              git config --global user.email "curt@moreserverless.com"
+              git config --global user.name "Curt"
+
+              # Fix for detached HEAD
+              git checkout main || git checkout -b main
+
+              # CHANGE THIS URL FOR EACH PROJECT
+              # Format: https://$(GITHUB_PAT)@github.com/<USER>/<REPO-NAME>.git
+              REPO_URL="https://$(GITHUB_PAT)@github.com/moreserverless/call_doc_generator.git"
+
+              git remote add github $REPO_URL || git remote set-url github $REPO_URL
+              git push github main --force
+            displayName: 'Push to Public GitHub'
